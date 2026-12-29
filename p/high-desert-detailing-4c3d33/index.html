@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High Desert Detailing | Auto Detailing Las Cruces, NM (Demo)</title>
+<meta name="description" content="Demo preview: online booking and AI call assistant for High Desert Detailing, Las Cruces, NM.">
+<!--
+  REUSABLE BOOKING + AI CALL ASSISTANT TEMPLATE (same layout as attention2detail.html)
+  Everything business-specific lives in the SETTINGS block at the top of <script>.
+  To clone for another detailer, edit only SETTINGS. Search for "SETTINGS".
+-->
+<style>
+:root{--navy:#1f2a30;--navy2:#33454d;--acc:#D9824B;--accTxt:#1f2a30;--txt:#0f172a;--mut:#5b6b85;--bg:#f5f7fb;--sel:#fdf1e8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:84px}
+.demo{background:#fde68a;color:#5a4300;font-size:12px;text-align:center;padding:6px 10px;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+header b{font-size:16px;line-height:1.2}.tabs{white-space:nowrap}.tabs button{background:none;border:1px solid #fff3;color:#fff;border-radius:20px;padding:8px 12px;font-size:13px;margin-left:4px}
+.tabs button.on{background:var(--acc);color:var(--accTxt);border-color:var(--acc);font-weight:700}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:28px 20px 32px}
+.hero h1{font-size:30px;line-height:1.15;margin:10px 0 12px}.hero p{color:#d3dbe8;margin:0 0 18px}
+.pill{display:inline-block;background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:6px 10px;font-size:12px;margin:3px 3px 0 0}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:var(--accTxt);font-weight:800;font-size:16px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}.btn.sm{min-height:44px;font-size:14px}
+section{padding:28px 18px}h2{font-size:22px;margin:0 0 6px}.mut{color:var(--mut);font-size:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0b1a3314}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:800;font-size:17px;white-space:nowrap;text-align:right}
+.note{font-size:12px;color:#8a5a00;background:#fff7e0;border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+.note.pal{color:#1e3a8a;background:#e0eaff}
+.ai{background:var(--navy);color:#fff}.ai .card{background:var(--navy2);color:#fff;box-shadow:none}.ai .mut{color:#c3cddd}
+.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accTxt);font-weight:800;display:flex;align-items:center;justify-content:center}
+.sticky{position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:#fffffff2;border-top:1px solid #dde3ee;z-index:30}
+details{background:#fff;border-radius:12px;padding:14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+footer{background:var(--navy);color:#c9d6ea;padding:24px 18px 28px;font-size:14px}footer a{color:var(--acc)}
+.view{display:none}.view.on{display:block}
+.modal{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;display:none}.modal.on{display:block}
+.prog{display:flex;gap:6px;margin:10px 0 16px}.prog i{flex:1;height:6px;border-radius:3px;background:#dde3ee}.prog i.on{background:var(--acc)}
+.opt{border:2px solid #dde3ee;border-radius:14px;padding:14px;margin:8px 0;background:#fff;cursor:pointer;min-height:56px}.opt.sel{border-color:var(--acc);background:var(--sel)}
+.opt.dis{opacity:.45;pointer-events:none}.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tot{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0}
+.badge{font-size:11px;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap}.g{background:#dcfce7;color:#166534}.b{background:#e0e7ff;color:#1e3a8a}.r{background:#fee2e2;color:#991b1b}
+.bub{border-radius:14px;padding:10px 12px;margin:6px 0;font-size:14px;max-width:88%}.bub.a{background:#eef2ff;border:1px solid #dde3ee}.bub.c{background:#fff;border:1px solid #dde3ee;margin-left:auto}
+.fld{display:grid;grid-template-columns:110px 1fr;font-size:14px;padding:6px 0;border-bottom:1px solid #eef1f6}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #cdd5e3;border-radius:10px;font-size:15px;font-family:inherit}
+label.tg{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:60;max-width:90%}
+.ph{color:#7b8aa3;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.set td{font-size:13px;padding:6px 4px;border-bottom:1px solid #eef1f6;vertical-align:top}.set td:first-child{color:var(--mut);white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #0002;vertical-align:-2px;margin-right:4px}
+</style></head><body>
+<div class="demo" id="demoBar"></div>
+<header><b id="hName"></b><div class="tabs"><button id="tSite" class="on" onclick="show('site')">Site</button><button id="tOwner" onclick="show('owner')">Owner</button></div></header>
+
+<div id="site" class="view on">
+<div class="hero" id="hero"></div>
+
+<section class="ai" id="aisec"><span class="badge b">NEW</span>
+<h2 style="margin-top:8px">Call anytime</h2>
+<p class="mut" id="aiIntro"></p>
+<div class="card step"><div class="num">1</div><div><b>It picks up</b><div class="mut">Every call answered, even early or after close. It tells you it's an AI assistant on a recorded line.</div></div></div>
+<div class="card step"><div class="num">2</div><div><b>It gets the details</b><div class="mut">Your name, vehicle, service, and when you'd like it done.</div></div></div>
+<div class="card step"><div class="num">3</div><div><b>You get a text</b><div class="mut" id="aiStep3"></div></div></div>
+<button class="btn" onclick="show('owner');openSim()">Hear how a call sounds ▶</button></section>
+
+<section><h2>Services &amp; pricing</h2><p class="mut" id="svcSub"></p><span class="note" id="priceNote"></span>
+<div id="svcList"></div><h3 id="addHead">Add-ons</h3><div id="addList"></div></section>
+
+<section style="padding-top:0" id="revSec"><h2>What drivers say</h2><p id="revHead"></p>
+<div class="card"><div class="ph">Sample review</div><p>"Placeholder: real Google reviews would appear here once connected."</p></div>
+<div class="card"><div class="ph">Sample review</div><p>"Placeholder: second review card."</p></div></section>
+
+<section style="padding-top:0"><h2>FAQ</h2><div id="faq"></div></section>
+
+<footer id="foot"></footer>
+<div class="sticky"><button class="btn" onclick="openBook()">Book now</button></div>
+</div>
+
+<div id="owner" class="view">
+<section><div class="row"><h2>Today's calls</h2><span class="badge b">Demo data</span></div>
+<p class="mut">AI Call Assistant · Phase 1 live: answer missed calls, collect details, text booking link.</p>
+<div class="card" style="display:flex;justify-content:space-around;text-align:center"><div><b style="font-size:22px">6</b><div class="mut">calls</div></div><div><b style="font-size:22px">4</b><div class="mut">answered by AI</div></div><div><b style="font-size:22px" id="bookedAmt"></b><div class="mut">booked</div></div></div>
+<button class="btn sm" onclick="openSim()">▶ Simulate a live call</button>
+<div id="log"></div>
+<div class="card" id="roll"><b>Rollout</b>
+<div class="fld"><span>Phase 1</span><span>Answer missed calls, collect details, text link <span class="badge g">On</span></span></div>
+<div class="fld"><span>Phase 2</span><span>Book directly on the call <span class="badge b">Next</span></span></div>
+<div class="fld" style="border:0"><span>Phase 3</span><span>Callbacks + warm transfer <span class="badge b">Later</span></span></div></div>
+<div class="card" id="settings"><h3 style="margin-top:0">AI assistant settings</h3>
+<p class="ph">Greeting</p><textarea rows="4" id="greetBox"></textarea>
+<p class="ph">During business hours</p><select id="ringSel"></select>
+<p class="ph">After hours</p><select><option>AI answers and texts a booking link</option><option>Voicemail only</option></select>
+<p class="ph">Questions to ask</p><div id="qs"></div>
+<p class="ph">Transfer rules</p><textarea rows="2" id="xferBox"></textarea>
+<label class="tg"><b>Text a booking link</b><input type="checkbox" checked></label>
+<button class="btn sm" onclick="toast('Settings saved (demo)')">Save</button></div>
+<div class="card set" id="bizSettings"><h3 style="margin-top:0">Business settings (swap per detailer)</h3><p class="mut">These are the fields that change from one detailer to the next. Everything on this page reads from them.</p><table style="width:100%;border-collapse:collapse" id="setTbl"></table></div>
+</section>
+</div>
+
+<div class="modal" id="detail"><section><button class="btn sec sm" onclick="closeM('detail')">← Back to calls</button><div id="dBody"></div></section></div>
+<div class="modal" id="sim"><section><div class="row"><h2>Live call</h2><span class="badge r" id="simSt">● Ringing</span></div><p class="mut" id="simSub"></p><div id="simT"></div><div id="simF" class="card" style="display:none"></div><button class="btn" id="simNext" onclick="simStep()">Answer with AI ▶</button><p></p><button class="btn sec sm" onclick="closeM('sim')">Close</button></section></div>
+
+<div class="modal" id="book"><section><div class="row"><b>Book a detail</b><button class="btn sec sm" style="width:auto;padding:0 14px" onclick="closeM('book')">✕</button></div><div class="prog" id="prog"></div><div id="bBody"></div><div class="tot" id="tot"></div><button class="btn" id="nextBtn" onclick="bNext()">Continue</button><p></p><button class="btn sec sm" id="backBtn" onclick="bBack()">Back</button></section></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== SETTINGS (per detailer) ===================== */
+const SETTINGS = {
+ "name": "High Desert Detailing",
+ "ownerShort": "Shane",
+ "ownerPlural": false,
+ "city": "Las Cruces, NM",
+ "rating": "4.9 on Google · 100+ reviews",
+ "paletteNote": "Suggested palette — confirm with owner",
+ "headline": "Your car, detailed right. Booked online.",
+ "sub": "Pick a service, choose a time, and book your appointment — no need to call or message the Facebook page.",
+ "chips": [
+  "Appointments required",
+  "Drop-off shop*",
+  "Mon–Fri 8am–5pm*"
+ ],
+ "tel": "5756405628",
+ "phone": "(575) 640-5628",
+ "area": "(575)",
+ "svcSub": "Full-service detailing in Las Cruces — serving Sonoma Ranch and surrounding areas for over 25 years.",
+ "priceNote": "Est. / Sample — confirm with owner (High Desert quotes in person; no prices published)",
+ "services": [
+  {
+   "id": "ext",
+   "n": "Exterior Detail",
+   "p": 99,
+   "pl": "$99",
+   "sz": [
+    0,
+    0,
+    0
+   ],
+   "d": "Est. time set by owner",
+   "x": "Exterior wash and finish. (Sample description.)"
+  },
+  {
+   "id": "int",
+   "n": "Interior Detail",
+   "p": 129,
+   "pl": "$129",
+   "sz": [
+    0,
+    0,
+    0
+   ],
+   "d": "Est. time set by owner",
+   "x": "Interior cleaning, carpets, headliner. (Sample description.)"
+  },
+  {
+   "id": "full",
+   "n": "Full Detail",
+   "p": 199,
+   "pl": "$199",
+   "sz": [
+    0,
+    0,
+    0
+   ],
+   "d": "Est. time set by owner",
+   "x": "Interior + exterior detail. (Sample description.)"
+  }
+ ],
+ "addons": [
+  {
+   "id": "hl",
+   "n": "Headlight Restoration",
+   "p": null,
+   "pl": "Quote",
+   "x": "Mentioned in customer reviews"
+  },
+  {
+   "id": "cc",
+   "n": "Paint Correction / Ceramic Coating",
+   "p": null,
+   "pl": "Quote",
+   "x": "Mentioned in customer reviews"
+  }
+ ],
+ "sizes": [
+  [
+   "Sedan / coupe",
+   "Sample"
+  ],
+  [
+   "SUV / truck",
+   "Sample"
+  ],
+  [
+   "XL / 3rd row",
+   "Sample"
+  ]
+ ],
+ "sizeNote": "Vehicle sizes shown as a sample — confirm with owner.",
+ "modes": [
+  [
+   "drop",
+   "Drop off at the shop",
+   "3520 Thurmond Rd, Las Cruces. Appointments required."
+  ]
+ ],
+ "days": [
+  "Mon Dec 21",
+  "Tue Dec 22",
+  "Wed Dec 23"
+ ],
+ "times": [
+  "8:00 AM",
+  "10:00 AM",
+  "1:00 PM",
+  "3:00 PM"
+ ],
+ "cap": [
+  [
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   0
+  ]
+ ],
+ "slotWord": "spot",
+ "deposit": true,
+ "depositLabel": "$30",
+ "payNote": "",
+ "policy": "Deposit policy shown as a sample — confirm with owner.",
+ "address": "3520 Thurmond Rd, Las Cruces, NM 88012",
+ "social": [
+  "Facebook",
+  "https://www.facebook.com/highdesertdetailinglascruces"
+ ],
+ "hours": "Mon–Fri 8am–5pm · Sat–Sun closed",
+ "hoursNote": "*Hours and drop-off from public listings — confirm with owner",
+ "ref": "HDD",
+ "bookedAmt": "$398",
+ "faq": [
+  [
+   "Do I need an appointment?",
+   "Yes — appointments are required."
+  ],
+  [
+   "How does the deposit work?",
+   "A deposit can hold your appointment time. (Sample policy — confirm with owner.)"
+  ],
+  [
+   "How much does paint correction or ceramic coating cost?",
+   "High Desert prefers to see the vehicle in person before quoting these — request a quote in booking or by phone."
+  ],
+  [
+   "Who answers when I call?",
+   "Shane when he can. When he's mid-detail, an AI assistant takes your details and texts you a booking link."
+  ]
+ ],
+ "greeting": "Thanks for calling High Desert Detailing. I'm Shane's AI assistant, and this call is recorded. Shane's with a customer — I can get you booked. What can I help with?",
+ "questions": [
+  [
+   "Name",
+   true
+  ],
+  [
+   "Vehicle (year/make/model)",
+   true
+  ],
+  [
+   "Service wanted",
+   true
+  ],
+  [
+   "Preferred day/time",
+   true
+  ],
+  [
+   "Paint correction / ceramic coating",
+   false
+  ]
+ ],
+ "calls": [
+  {
+   "c": "Daniel R.",
+   "ph": "(575) 555-0182",
+   "t": "7:42 AM",
+   "i": "Full detail, Tuesday",
+   "o": "Booked + deposit paid",
+   "k": "g",
+   "v": "2020 Toyota Tacoma",
+   "s": "Full Detail",
+   "w": "Tue 8:00 AM, drop-off"
+  },
+  {
+   "c": "Unknown caller",
+   "ph": "(575) 555-0139",
+   "t": "9:15 AM",
+   "i": "Interior + dog hair",
+   "o": "Link texted",
+   "k": "b",
+   "v": "2018 Honda Pilot",
+   "s": "Interior Detail",
+   "w": "This week, afternoon"
+  },
+  {
+   "c": "Laura M.",
+   "ph": "(575) 555-0167",
+   "t": "11:03 AM",
+   "i": "Paint correction + ceramic",
+   "o": "Needs Shane",
+   "k": "r",
+   "v": "2009 Lexus",
+   "s": "Correction &amp; ceramic quote",
+   "w": "Next Monday"
+  },
+  {
+   "c": "Chris T.",
+   "ph": "(505) 555-0110",
+   "t": "6:48 PM",
+   "i": "Headlight restoration",
+   "o": "Link texted",
+   "k": "b",
+   "v": "2022 Kia K5",
+   "s": "Headlight Restoration",
+   "w": "Tomorrow, morning"
+  }
+ ],
+ "sim": [
+  [
+   "a",
+   "Thanks for calling High Desert Detailing. I'm Shane's AI assistant, and this call is recorded. Shane's with a customer — I can get you booked. Can I help you get booked?"
+  ],
+  [
+   "c",
+   "How much for a full detail?"
+  ],
+  [
+   "a",
+   "A Full Detail is $199 (sample price) and takes a few hours. What vehicle is it?"
+  ],
+  [
+   "c",
+   "2020 Toyota Tacoma."
+  ],
+  [
+   "a",
+   "Got it. What day works for you?"
+  ],
+  [
+   "c",
+   "Tuesday morning."
+  ],
+  [
+   "a",
+   "Tuesday works — there are open times. What's your name?"
+  ],
+  [
+   "c",
+   "Daniel."
+  ],
+  [
+   "a",
+   "Thanks, Daniel. I'm texting you a link now to confirm and pay the $30 deposit. Anything else?"
+  ],
+  [
+   "c",
+   "Nope, thanks!"
+  ]
+ ],
+ "simResult": {
+  "fields": [
+   [
+    "Name",
+    "Daniel"
+   ],
+   [
+    "Vehicle",
+    "2020 Toyota Tacoma"
+   ],
+   [
+    "Service",
+    "A Full Detail · $199 (sample price)"
+   ],
+   [
+    "Preferred",
+    "Tuesday morning"
+   ]
+  ],
+  "text": "New lead: Daniel, 2020 Toyota Tacoma, A Full Detail Tuesday morning. Link sent."
+ },
+ "settingsTable": [
+  [
+   "Business name",
+   "High Desert Detailing"
+  ],
+  [
+   "Owner (AI refers to)",
+   "Shane"
+  ],
+  [
+   "Phone",
+   "(575) 640-5628"
+  ],
+  [
+   "Address / area",
+   "3520 Thurmond Rd, Las Cruces, NM 88012"
+  ],
+  [
+   "Primary color",
+   "<span class=\"sw\" style=\"background:#1f2a30\"></span>#1f2a30"
+  ],
+  [
+   "Secondary dark",
+   "<span class=\"sw\" style=\"background:#33454d\"></span>#33454d"
+  ],
+  [
+   "Accent / buttons",
+   "<span class=\"sw\" style=\"background:#D9824B\"></span>#D9824B"
+  ],
+  [
+   "Rating",
+   "4.9 on Google · 100+ reviews"
+  ],
+  [
+   "Services",
+   "Exterior Detail $99, Interior Detail $129, Full Detail $199"
+  ],
+  [
+   "Add-ons",
+   "Headlight Restoration Quote, Paint Correction / Ceramic Coating Quote"
+  ],
+  [
+   "Service modes",
+   "Drop off at the shop"
+  ],
+  [
+   "Deposit",
+   "$30"
+  ],
+  [
+   "Hours",
+   "Mon–Fri 8am–5pm · Sat–Sun closed"
+  ],
+  [
+   "Palette source",
+   "Suggested palette — confirm with owner (Facebook only)"
+  ]
+ ]
+};
+/* =================== END SETTINGS =================== */
+const C0=SETTINGS, OWN=C0.ownerShort;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// ---- render site from SETTINGS
+demoBar.textContent='Demo preview prepared for '+C0.name+' — not a live site'+(C0.paletteNote?' · '+C0.paletteNote:'');
+hName.textContent=C0.name;
+hero.innerHTML=(C0.rating?'<div class="pill">★ '+C0.rating+'</div>':'')+'<div class="pill">'+C0.city+'</div>'
+ +'<h1>'+C0.headline+'</h1><p>'+C0.sub+'</p><div>'+C0.chips.map(c=>'<span class="pill">'+c+'</span>').join('')+'</div>'
+ +(C0.paletteNote?'<div><span class="note pal">'+C0.paletteNote+'</span></div>':'')
+ +'<p style="margin-top:20px"><button class="btn" onclick="openBook()">Book now</button></p>'
+ +'<button class="btn sec sm" style="background:transparent;color:#fff;border-color:#fff6" onclick="location.href=\'tel:'+C0.tel+'\'">Call '+C0.phone+'</button>';
+aiIntro.textContent='If '+OWN+' '+(C0.ownerPlural?'are':'is')+' with a customer, our AI assistant answers, books you, and texts your confirmation.';
+aiStep3.textContent='A link to confirm your time'+(C0.deposit?' and pay the '+C0.depositLabel+' deposit':'')+'. Need '+OWN+'? It\'ll pass the message along.';
+svcSub.textContent=C0.svcSub; priceNote.textContent=C0.priceNote;
+const S=C0.services, A=C0.addons;
+svcList.innerHTML=S.map(s=>'<div class="card"><div class="row"><b>'+s.n+'</b><span class="price">'+s.pl+'</span></div><div class="mut">'+s.x+'</div><div class="mut">⏱ '+s.d+'</div></div>').join('');
+addHead.style.display=A.length?'block':'none';
+addList.innerHTML=A.map(a=>'<div class="card row"><div><b>'+a.n+'</b>'+(a.x?'<div class="mut">'+a.x+'</div>':'')+'</div><span class="price">'+a.pl+'</span></div>').join('');
+if(C0.rating){revHead.innerHTML='<b>★★★★★ '+C0.rating+'</b>'}else{revSec.querySelector('p').innerHTML='<span class="mut">Rating not shown — confirm with owner</span>'}
+faq.innerHTML=C0.faq.map(f=>'<details><summary>'+f[0]+'</summary><p class="mut">'+f[1]+'</p></details>').join('');
+foot.innerHTML='<b style="color:#fff">'+C0.name+'</b><p>'+C0.address+'</p><p><a href="tel:'+C0.tel+'">'+C0.phone+'</a>'+(C0.social?' · <a href="'+C0.social[1]+'">'+C0.social[0]+'</a>':'')+'</p><p>'+C0.hours+(C0.hoursNote?'<br><small>'+C0.hoursNote+'</small>':'')+'</p>';
+
+// ---- owner view from SETTINGS
+bookedAmt.textContent=C0.bookedAmt;
+greetBox.value=C0.greeting;
+ringSel.innerHTML='<option>Ring '+OWN+' 4 times, then AI answers</option><option>AI answers immediately</option>';
+qs.innerHTML=C0.questions.map(q=>'<label class="tg">'+q[0]+' <input type="checkbox"'+(q[1]?' checked':'')+'></label>').join('');
+xferBox.value='Only transfer for jobs over $300 or upset customers. Otherwise take a message and text me a summary.';
+setTbl.innerHTML=C0.settingsTable.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+simSub.textContent='Simulation · incoming '+C0.area+' 555-0182 · '+OWN+' '+(C0.ownerPlural?'are':'is')+' mid-job';
+
+function show(v){['site','owner'].forEach(x=>$(x).classList.toggle('on',x==v));tSite.classList.toggle('on',v=='site');tOwner.classList.toggle('on',v=='owner');scrollTo(0,0)}
+function closeM(id){$(id).classList.remove('on')}
+function toast(t){toast_.textContent=t;toast.style.display='block';setTimeout(()=>toast.style.display='none',1800)}
+const toast_=document.getElementById('toast');
+
+// ---- booking
+let st=0,B={};const steps=['Service','Vehicle size',C0.modes.length>1?'Where':'Location','Time','Review'];
+function openBook(){st=0;B={svc:null,add:[],size:0,mode:C0.modes[0][0],slot:null};nextBtn.onclick=bNext;book.classList.add('on');renderB()}
+function svc(){return S.find(x=>x.id==B.svc)}
+function sizeAdd(arr){if(!arr)return 0;const v=arr[B.size];return v==null?arr[arr.length-1]:v}
+function svcPrice(){const s=svc();return s?s.p+sizeAdd(s.sz):0}
+function total(){return svcPrice()+B.add.reduce((t,a)=>{const x=A.find(y=>y.id==a);return t+(x.p||0)+sizeAdd(x.sz)},0)}
+function isFrom(){const s=svc();return (s&&s.from)||B.add.some(a=>A.find(x=>x.id==a).from)}
+function quoteOnly(){const s=svc();const z=C0.sizes[B.size][0];return !!(s&&s.quoteSizes&&s.quoteSizes.includes(z))}
+function hasQuoteAdd(){return B.add.some(a=>A.find(x=>x.id==a).p==null)}
+function money(n){if(quoteOnly())return 'Contact for pricing';return (isFrom()?'from ':'')+'$'+n+(hasQuoteAdd()?' + quote':'')}
+function renderB(){prog.innerHTML=steps.map((_,i)=>'<i class="'+(i<=st?'on':'')+'"></i>').join('');let h='<h2>'+(st+1)+'. '+steps[st]+'</h2>';
+if(st==0){h+=S.map(s=>'<div class="opt '+(B.svc==s.id?'sel':'')+'" onclick="B.svc=\''+s.id+'\';renderB()"><div class="row"><b>'+s.n+'</b><b>'+s.pl+'</b></div><div class="mut">'+s.d+'</div></div>').join('')+(A.length?'<h3>Add-ons</h3>'+A.map(a=>'<div class="opt '+(B.add.includes(a.id)?'sel':'')+'" onclick="tgA(\''+a.id+'\')"><div class="row"><b>'+a.n+'</b><b>'+a.pl+'</b></div></div>').join(''):'')+'<span class="note">'+C0.priceNote+'</span>'}
+if(st==1){h+='<p class="mut">'+C0.sizeNote+'</p>'+C0.sizes.map((z,i)=>'<div class="opt '+(B.size==i?'sel':'')+'" onclick="B.size='+i+';renderB()"><b>'+z[0]+'</b><div class="mut">'+z[1]+'</div></div>').join('')}
+if(st==2){h+=(C0.modes.length>1?C0.modes.map(m=>'<div class="opt '+(B.mode==m[0]?'sel':'')+'" onclick="B.mode=\''+m[0]+'\';renderB()"><b>'+m[1]+'</b><div class="mut">'+m[2]+'</div></div>').join(''):'<div class="opt sel"><b>'+C0.modes[0][1]+'</b><div class="mut">'+C0.modes[0][2]+'</div></div>')+(C0.modes.some(m=>m[0]=='mobile')?'<input type="text" placeholder="Service address (street, city)"><p></p>':'')+'<p class="mut">📍 '+C0.address+'</p>'}
+if(st==3){C0.days.forEach((d,i)=>{h+='<p><b>'+d+'</b></p><div class="slots">'+C0.times.map((t,j)=>{let c=C0.cap[i][j],k=d+' · '+t;return '<div class="opt '+(c?'':'dis')+' '+(B.slot==k?'sel':'')+'" onclick="B.slot=\''+k+'\';renderB()"><b>'+t+'</b><div class="mut">'+(c==0?'Full':c+' '+C0.slotWord+(c>1?'s':'')+' left')+'</div></div>'}).join('')+'</div>'});h+='<span class="note">Sample availability — set in Settings</span>'}
+if(st==4){let s=svc();const md=C0.modes.find(m=>m[0]==B.mode);
+h+='<div class="card"><div class="fld"><span>Service</span><span>'+s.n+'</span></div><div class="fld"><span>Vehicle</span><span>'+C0.sizes[B.size][0]+'</span></div><div class="fld"><span>Add-ons</span><span>'+(B.add.map(a=>A.find(x=>x.id==a).n).join(', ')||'None')+'</span></div><div class="fld"><span>Where</span><span>'+md[1]+'</span></div><div class="fld"><span>When</span><span>'+B.slot+'</span></div><div class="fld"><span>Total</span><span>'+money(total())+'</span></div><div class="fld" style="border:0"><span><b>Due now</b></span><span><b>'+(C0.deposit?C0.depositLabel+' deposit':'Nothing — '+C0.payNote)+'</b></span></div></div><input type="text" placeholder="Name"><p></p><input type="text" placeholder="Mobile number (for your confirmation text)"><p class="mut">'+C0.policy+'</p>'}
+bBody.innerHTML=h;tot.innerHTML='<div class="row"><span>Running total</span><b>'+(B.svc?money(total()):'$0')+'</b></div>';
+nextBtn.textContent=st==4?(C0.deposit?'Pay '+C0.depositLabel+' deposit (demo)':'Confirm booking (demo)'):'Continue';backBtn.style.display=st?'block':'none'}
+function bBack(){if(st>0){st--;renderB()}}
+function tgA(a){B.add=B.add.includes(a)?B.add.filter(x=>x!=a):[...B.add,a];renderB()}
+function bNext(){if(st==0&&!B.svc)return toast('Pick a service');if(st==3&&!B.slot)return toast('Pick a time');if(st<4){st++;renderB();book.scrollTop=0;return}
+prog.innerHTML=steps.map(()=>'<i class="on"></i>').join('');bBody.innerHTML='<div style="text-align:center;padding:30px 0"><div style="font-size:56px">✅</div><h2>You\'re booked!</h2><p>'+B.slot+'</p><p class="mut">Reference <b>'+C0.ref+'-'+Math.floor(10000+Math.random()*89999)+'</b><br>'+(C0.deposit?C0.depositLabel+' deposit paid (demo — no charge made). ':'No payment taken now. ')+'A confirmation text would go to your phone.</p></div>';tot.innerHTML='';nextBtn.textContent='Done';nextBtn.onclick=()=>{closeM('book');nextBtn.onclick=bNext};backBtn.style.display='none'}
+
+// ---- calls
+const C=C0.calls;
+log.innerHTML=C.map((x,i)=>'<div class="card" onclick="openD('+i+')" style="cursor:pointer"><div class="row"><b>'+x.c+'</b><span class="mut">'+x.t+'</span></div><div class="mut">'+x.i+'</div><p style="margin:8px 0 0"><span class="badge '+x.k+'">'+x.o+'</span> <span class="ph">sample</span></p></div>').join('');
+function openD(i){let x=C[i];dBody.innerHTML='<div class="row" style="margin-top:14px"><h2>'+x.c+'</h2><span class="badge '+x.k+'">'+x.o+'</span></div><p class="mut">'+x.ph+' · '+x.t+' · Demo call</p>'
++'<div class="card"><b>Captured</b><div class="fld"><span>Name</span><span>'+x.c+'</span></div><div class="fld"><span>Vehicle</span><span>'+x.v+'</span></div><div class="fld"><span>Service</span><span>'+x.s+'</span></div><div class="fld" style="border:0"><span>Preferred</span><span>'+x.w+'</span></div></div>'
++'<div class="card"><b>Transcript (sample)</b><div class="bub a">'+C0.greeting+'</div><div class="bub c">Hi, I need my '+x.v.split(' ').slice(-1)+' cleaned up. '+x.i+'.</div><div class="bub a">Happy to help. Can I get your name and the year and model?</div><div class="bub c">'+x.c.split(' ')[0]+', it\'s a '+x.v+'.</div><div class="bub a">'+(x.k=='r'?'Got it. For that job I\'ll have '+OWN+' call you back personally today.':'Great. I\'ll text you a link to pick a time'+(C0.deposit?' and pay the '+C0.depositLabel+' deposit':'')+'.')+'</div></div>'
++'<button class="btn sm" onclick="toast(\'Calling back… (demo)\')">Call back</button><p></p><button class="btn sec sm" onclick="toast(\'Transferring to your phone… (demo)\')">Transfer to my phone</button><p></p><button class="btn sec sm" onclick="toast(\'Marked handled\');closeM(\'detail\')">Mark handled</button>';detail.classList.add('on')}
+const SIM=C0.sim;
+let si=0;function openSim(){si=0;simT.innerHTML='';simF.style.display='none';simSt.textContent='● Ringing';simSt.className='badge r';simNext.textContent='Answer with AI ▶';simNext.style.display='block';sim.classList.add('on')}
+function simStep(){if(si<SIM.length){let m=SIM[si++];simT.innerHTML+='<div class="bub '+m[0]+'">'+(m[0]=='a'?'🤖 ':'')+m[1]+'</div>';simSt.textContent='● Live';simSt.className='badge g';simNext.textContent='Next ▶';sim.scrollTop=1e5;if(si==SIM.length)simNext.textContent='End call ▶';return}
+simSt.textContent='Ended · 1:12';simSt.className='badge b';simF.style.display='block';const f=C0.simResult;
+simF.innerHTML='<b>Captured → texted booking link</b>'+f.fields.map((r,i)=>'<div class="fld"'+(i==f.fields.length-1?' style="border:0"':'')+'><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+'<p class="mut">📱 Text to '+OWN+': "'+f.text+'"</p>';simNext.style.display='none';sim.scrollTop=1e5}
+</script></body></html>
